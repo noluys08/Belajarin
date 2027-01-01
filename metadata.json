@@ -1,0 +1,6 @@
+{
+  "name": "Belajarin",
+  "description": "Platform bimbingan belajar privat modern untuk mengelola siswa, kurikulum, jadwal, tugas, kuis, laporan orang tua, dan keuangan les.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

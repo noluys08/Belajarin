@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lavender: #B7A6D9;
+  --color-lavender-soft: #EFEAF7;
+  --color-lavender-deep: #8D78B8;
+  --color-rose-quartz: #E9BFD0;
+  --color-rose-soft: #FAF0F4;
+  --color-misty-blue: #D9EEF8;
+  --color-misty-soft: #EFF7FC;
+  --color-pearl-ivory: #FFF9F4;
+  --color-warm-champagne: #E8D6C8;
+  --color-mauve: #766181;
+  --color-mauve-dark: #4E3E57;
+  --color-ink: #322938;
+  --color-ink-muted: #6C5F73;
+  --color-hairline: #EAE1DA;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--color-pearl-ivory);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #8D78B8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.shadow-soft {
+  box-shadow: 0 2px 14px -4px rgba(118, 97, 129, 0.08), 0 1px 3px 0 rgba(50, 41, 56, 0.03);
+}
+
+.shadow-soft-hover {
+  transition: box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+
+.shadow-soft-hover:hover {
+  box-shadow: 0 8px 24px -8px rgba(118, 97, 129, 0.14), 0 2px 6px -1px rgba(50, 41, 56, 0.04);
+  border-color: #DDD0EA;
+}
+
+@keyframes belajarin-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+.belajarin-progress-bar {
+  animation: belajarin-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Soft Belajarin custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8CBE8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B7A6D9;
+}
+
+/* Safe area padding helpers for PWA mobile */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+/* Print layout for Parent Reports & Financial Statements */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #1F1A24 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #EAE1DA !important;
+    break-inside: avoid;
+  }
+}
